@@ -1,0 +1,86 @@
+{
+  "selected_model": "Gradient Boosting",
+  "features": [
+    "Gender",
+    "Age",
+    "Academic Pressure",
+    "CGPA",
+    "Study Satisfaction",
+    "Sleep Duration",
+    "Dietary Habits",
+    "Work/Study Hours",
+    "Financial Stress",
+    "Family History of Mental Illness"
+  ],
+  "excluded": [
+    "id",
+    "City",
+    "Profession",
+    "Work Pressure",
+    "Job Satisfaction",
+    "Degree",
+    "Have you ever had suicidal thoughts ?"
+  ],
+  "training_records": 22320,
+  "test_records": 5581,
+  "dataset_records": 27901,
+  "metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.7905393298691991,
+      "precision": 0.839534131349078,
+      "recall": 0.79406364749082,
+      "f1": 0.8161660638465168,
+      "roc_auc": 0.867117553331947,
+      "confusion_matrix": [
+        [
+          1817,
+          496
+        ],
+        [
+          673,
+          2595
+        ]
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 0.7930478408887296,
+      "precision": 0.828003725551071,
+      "recall": 0.8160954712362302,
+      "f1": 0.8220064724919094,
+      "roc_auc": 0.8624931934396665,
+      "confusion_matrix": [
+        [
+          1759,
+          554
+        ],
+        [
+          601,
+          2667
+        ]
+      ]
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.7984232216448666,
+      "precision": 0.8133957297455396,
+      "recall": 0.8509791921664627,
+      "f1": 0.8317631224764468,
+      "roc_auc": 0.868592043481551,
+      "confusion_matrix": [
+        [
+          1675,
+          638
+        ],
+        [
+          487,
+          2781
+        ]
+      ]
+    }
+  },
+  "risk_thresholds": {
+    "low_below": 0.35,
+    "moderate_below": 0.65
+  },
+  "model_version": "1.0.0",
+  "note": "Research prototype; not clinically or regionally validated for Southern African universities."
+}

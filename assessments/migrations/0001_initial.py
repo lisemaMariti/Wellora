@@ -1,0 +1,11 @@
+from django.db import migrations, models
+import django.db.models.deletion
+from django.conf import settings
+class Migration(migrations.Migration):
+ initial=True
+ dependencies=[('core','0001_initial'),migrations.swappable_dependency(settings.AUTH_USER_MODEL)]
+ operations=[
+  migrations.CreateModel(name='Assessment',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('academic_pressure',models.FloatField()),('cgpa',models.FloatField()),('study_satisfaction',models.FloatField()),('sleep_duration',models.CharField(max_length=40)),('dietary_habits',models.CharField(max_length=30)),('work_study_hours',models.FloatField()),('financial_stress',models.FloatField()),('family_history',models.CharField(max_length=10)),('risk_probability',models.FloatField()),('risk_level',models.CharField(max_length=12)),('model_version',models.CharField(default='1.0.0',max_length=20)),('created_at',models.DateTimeField(auto_now_add=True)),('assessor',models.ForeignKey(null=True,on_delete=django.db.models.deletion.SET_NULL,to=settings.AUTH_USER_MODEL)),('student',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='assessments',to='core.student'))],options={'ordering':['-created_at']}),
+  migrations.CreateModel(name='Alert',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('status',models.CharField(choices=[('NEW','New'),('REVIEW','Under Review'),('FOLLOWUP','Follow-up Required'),('CLOSED','Reviewed/Closed')],default='NEW',max_length=10)),('notes',models.TextField(blank=True)),('updated_at',models.DateTimeField(auto_now=True)),('assessment',models.OneToOneField(on_delete=django.db.models.deletion.CASCADE,related_name='alert',to='assessments.assessment'))]),
+  migrations.CreateModel(name='FollowUp',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('note',models.TextField()),('created_at',models.DateTimeField(auto_now_add=True)),('alert',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='followups',to='assessments.alert')),('user',models.ForeignKey(null=True,on_delete=django.db.models.deletion.SET_NULL,to=settings.AUTH_USER_MODEL))]),
+ ]
