@@ -3,3 +3,18 @@
 
 /* Student self-service wellbeing results */
 .wellbeing-banner{background:#e9f3ff;border:1px solid #d6e7fa;border-radius:20px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}.wellbeing-banner h2{font-size:26px;color:var(--blue);margin:0 0 9px}.wellbeing-banner p{font-size:13px;color:#617d9e;max-width:710px;margin:0}.wellbeing-banner .btn{flex-shrink:0}.wellbeing-result h2{font-size:26px;color:var(--navy);margin:24px 0 14px;line-height:1.35}.wellbeing-result>p{font-size:14px;color:#627894;line-height:1.8}.wellbeing-result .info-strip p{margin:8px 0 0;color:#58779a}.support-step{display:flex;gap:15px;border-top:1px solid var(--border);padding:19px 0}.support-step:first-of-type{margin-top:20px}.support-step-icon{width:37px;height:37px;display:grid;place-items:center;flex-shrink:0;border-radius:11px;background:#eaf3ff;color:var(--blue);font-weight:800;font-size:12px}.support-step strong{font-size:14px;color:var(--navy)}.support-step p{font-size:13px;color:#7a8ba2;margin:6px 0 0}.wellbeing-result .risk-badge.large{font-size:14px}.wellbeing-result .info-strip{margin-top:25px}@media(max-width:700px){.wellbeing-banner{padding:23px;align-items:flex-start;flex-direction:column}.wellbeing-banner h2{font-size:22px}}
+
+/* Compact navigation on phones and tablets */
+.menu-toggle{display:none}
+@media(max-width:1000px){
+.nav-wrap{position:relative;flex-wrap:nowrap;justify-content:space-between;min-height:68px}
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);border-radius:12px;background:white;color:var(--blue);font-size:24px;flex-shrink:0;margin-left:auto}
+.nav-wrap .main-nav,.nav-wrap .nav-end{display:none}
+.nav-wrap.menu-open .main-nav,.nav-wrap.menu-open .nav-end{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;margin:0;order:initial;overflow:visible}
+.nav-wrap.menu-open{flex-wrap:wrap;max-height:100dvh;overflow-y:auto}
+.nav-wrap.menu-open .main-nav{border-top:1px solid var(--border);padding-top:10px}
+.nav-wrap.menu-open .main-nav a{padding:12px 14px}
+.nav-wrap.menu-open .nav-end{padding:8px 0 12px}
+.nav-wrap.menu-open .nav-end .btn{width:100%}
+.nav-wrap.menu-open .user-chip{display:block;padding:4px 14px}
+}
