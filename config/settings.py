@@ -1,7 +1,8 @@
 from pathlib import Path
 BASE_DIR=Path(__file__).resolve().parent.parent
 import os
-SECRET_KEY=os.environ.get('DJANGO_SECRET_KEY','local-development-only-change-before-deployment')
+SECRET_KEY=os.environ.get('DJANGO_SECRET_KEY') or ('local-development-only' if not os.environ.get('RENDER') else '')
+if not SECRET_KEY: raise RuntimeError('DJANGO_SECRET_KEY must be configured')
 DEBUG=os.environ.get('DJANGO_DEBUG','0')=='1'
 ALLOWED_HOSTS=os.environ.get('DJANGO_ALLOWED_HOSTS','127.0.0.1,localhost').split(',')
 INSTALLED_APPS=['django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles','accounts','core','assessments','analytics_app',]
@@ -31,3 +32,14 @@ SECURE_REFERRER_POLICY='same-origin'
 SESSION_COOKIE_AGE=3600
 DATA_UPLOAD_MAX_MEMORY_SIZE=3*1024*1024
 FILE_UPLOAD_MAX_MEMORY_SIZE=2*1024*1024
+
+# Render HTTPS configuration
+if os.environ.get('RENDER'):
+    render_host=os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+    if render_host:
+        ALLOWED_HOSTS.append(render_host)
+        CSRF_TRUSTED_ORIGINS=['https://'+render_host]
+    SECURE_PROXY_SSL_HEADER=('HTTP_X_FORWARDED_PROTO','https')
+    SESSION_COOKIE_SECURE=True
+    CSRF_COOKIE_SECURE=True
+    DEBUG=False
